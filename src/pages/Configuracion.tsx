@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { DatabaseBackup, HardDrive, Monitor, Moon, Sun, Trash2, Upload } from "lucide-react";
-import logoIzquierda from "../assets/ITR_png.png";
-import logoDerecha from "../assets/upjr.png";
 import { actualizarAjustes, useAjustes, type Tema } from "../lib/ajustes";
 import { borrarTodo, exportarRespaldo, importarRespaldo } from "../lib/repositorio";
 import { descargarBlob } from "../lib/descargas";
@@ -15,6 +13,7 @@ import { Button } from "../components/ui/Button";
 import { cn } from "../components/ui/cn";
 import { useAvisos } from "../components/ui/Avisos";
 import { useConfirmar } from "../components/ui/Confirmar";
+import { AcercaDe } from "../components/acercaDe";
 
 const TEMAS: { valor: Tema; etiqueta: string; icono: typeof Sun }[] = [
   { valor: "claro", etiqueta: "Claro", icono: Sun },
@@ -80,10 +79,10 @@ export default function Configuracion() {
       <div className="space-y-6">
         <Seccion titulo="Valores predeterminados" descripcion="Se usan al crear un reporte nuevo.">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Campo etiqueta="Tutor" ayuda={`Original: ${TUTOR_PREDETERMINADO}`}>
+            <Campo etiqueta="Tutor" ayuda={TUTOR_PREDETERMINADO ? `Original: ${TUTOR_PREDETERMINADO}` : undefined}>
               {(id) => <Input id={id} value={ajustes.tutor} onChange={(e) => actualizarAjustes({ tutor: e.target.value })} />}
             </Campo>
-            <Campo etiqueta="Título del reporte" ayuda={`Original: ${TITULO_PREDETERMINADO}`}>
+            <Campo etiqueta="Título del reporte" ayuda={TITULO_PREDETERMINADO ? `Original: ${TITULO_PREDETERMINADO}` : undefined}>
               {(id) => <Input id={id} value={ajustes.titulo} onChange={(e) => actualizarAjustes({ titulo: e.target.value })} />}
             </Campo>
           </div>
@@ -155,18 +154,7 @@ export default function Configuracion() {
           </div>
         </Seccion>
 
-        <Seccion titulo="Acerca de">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-5 rounded-xl bg-white px-5 py-3 ring-1 ring-border">
-              <img src={logoIzquierda} alt="Logo ITR" className="h-12 w-12 object-contain" />
-              <img src={logoDerecha} alt="Logo UPJR" className="h-9 w-20 object-contain" />
-            </div>
-            <div className="text-sm text-ink-2">
-              <p className="font-semibold text-ink">Report System 2.0</p>
-              <p>Generación y consulta de reportes del Plan de Acción Tutorial.</p>
-            </div>
-          </div>
-        </Seccion>
+        <AcercaDe />
       </div>
     </div>
   );
