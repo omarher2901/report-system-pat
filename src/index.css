@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --surface-2: #f6f8fc;
+  --border: #e3e8f0;
+  --ink: #0f172a;
+  --ink-2: #4b5567;
+  --ink-3: #8792a6;
+  --brand: #2563eb;
+  --brand-soft: #e8efff;
+}
+
+.dark {
+  --bg: #0a0f1c;
+  --surface: #111827;
+  --surface-2: #172033;
+  --border: #243049;
+  --ink: #e8ecf4;
+  --ink-2: #a5afc3;
+  --ink-3: #6f7a90;
+  --brand: #7c9cff;
+  --brand-soft: rgb(124 156 255 / 0.12);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: rgb(37 99 235 / 0.2);
+  }
+  /* Barras de desplazamiento discretas */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+}
+
+/* Hoja de vista previa: siempre blanca, como el PDF */
+.hoja {
+  container-type: inline-size;
+  color: #111827;
+  background: #ffffff;
+}
