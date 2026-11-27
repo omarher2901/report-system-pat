@@ -5,6 +5,7 @@ import { AppLayout } from "./components/layout/AppLayout";
 import { AvisosProvider } from "./components/ui/Avisos";
 import { ConfirmarProvider } from "./components/ui/Confirmar";
 import { Cargando } from "./components/ui/Cargando";
+import { ErrorRuta } from "./components/ErrorRuta";
 import Inicio from "./pages/Inicio";
 import Reportes from "./pages/Reportes";
 import NoEncontrado from "./pages/NoEncontrado";
@@ -19,16 +20,24 @@ const conCarga = (el: React.ReactNode) => <Suspense fallback={<Cargando />}>{el}
 const router = createHashRouter([
   {
     element: <AppLayout />,
+    // Si falla el layout completo
+    errorElement: <ErrorRuta />,
     children: [
-      { index: true, element: <Inicio /> },
-      { path: "reportes", element: <Reportes /> },
-      { path: "reportes/nuevo", element: conCarga(<EditorReporte />) },
-      { path: "reportes/:id", element: conCarga(<DetalleReporte />) },
-      { path: "reportes/:id/editar", element: conCarga(<EditorReporte />) },
-      { path: "configuracion", element: conCarga(<Configuracion />) },
-      // Compatibilidad con la ruta de la versión 1
-      { path: "nuevo-reporte", element: conCarga(<EditorReporte />) },
-      { path: "*", element: <NoEncontrado /> },
+      {
+        // Si falla una página, el error se muestra dentro del layout (con el menú visible)
+        errorElement: <ErrorRuta />,
+        children: [
+          { index: true, element: <Inicio /> },
+          { path: "reportes", element: <Reportes /> },
+          { path: "reportes/nuevo", element: conCarga(<EditorReporte />) },
+          { path: "reportes/:id", element: conCarga(<DetalleReporte />) },
+          { path: "reportes/:id/editar", element: conCarga(<EditorReporte />) },
+          { path: "configuracion", element: conCarga(<Configuracion />) },
+          // Compatibilidad con la ruta de la versión 1
+          { path: "nuevo-reporte", element: conCarga(<EditorReporte />) },
+          { path: "*", element: <NoEncontrado /> },
+        ],
+      },
     ],
   },
 ]);
