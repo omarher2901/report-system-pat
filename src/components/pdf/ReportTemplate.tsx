@@ -4,12 +4,16 @@ import logoDerecha from "../../assets/upjr.png";
 
 import {
   Document,
+  Font,
   Page,
   Text,
   View,
   StyleSheet,
   Image,
 } from "@react-pdf/renderer";
+
+// No partir palabras con guiones al final de línea (evita "acadé-mica")
+Font.registerHyphenationCallback((palabra) => [palabra]);
 
 const styles = StyleSheet.create({
   page: {
@@ -249,7 +253,10 @@ const styles = StyleSheet.create({
 
 /**
  * Plantilla oficial del PDF (estándar institucional).
- * El contenido y el formato se conservan idénticos a la versión 1.
+ * El contenido y el formato son los de la versión 1, con estas correcciones:
+ * - Las observaciones largas continúan en la página siguiente (antes se cortaban).
+ * - No se parten palabras con guiones al final de línea.
+ * - El PDF incluye título, autor y asunto en sus propiedades.
  */
 export default function ReportTemplate({
   titulo,
@@ -263,7 +270,14 @@ export default function ReportTemplate({
   );
 
   return (
-    <Document>
+    <Document
+      title={titulo || "Reporte de Tutoría"}
+      author={tutor}
+      subject={`Reporte de Tutoría - Plan de Acción Tutorial${grupo ? ` - ${grupo}` : ""}`}
+      creator="Report System"
+      producer="Report System"
+      language="es-MX"
+    >
       {/* ---------- PÁGINA 1: PORTADA (independiente) ---------- */}
       <Page size="A4" style={styles.coverPage}>
         <View style={styles.coverLogos}>
@@ -340,11 +354,13 @@ export default function ReportTemplate({
             </View>
 
             <View style={{ ...styles.actividadBody, paddingTop: 0 }}>
-              <View wrap={false}>
-                <Text style={styles.observacionTitulo}>Observaciones</Text>
-                <View style={styles.observacion}>
-                  <Text>{actividad.observacion}</Text>
-                </View>
+              {/* Las observaciones largas continúan en la página siguiente
+                  (antes, con wrap={false}, el texto que no cabía se perdía) */}
+              <Text style={styles.observacionTitulo} minPresenceAhead={40}>
+                Observaciones
+              </Text>
+              <View style={styles.observacion}>
+                <Text>{actividad.observacion}</Text>
               </View>
 
               <Text style={styles.imagenTitulo}>Evidencias fotográficas</Text>
@@ -363,8 +379,6 @@ export default function ReportTemplate({
             </View>
           </View>
         ))}
-
-        
       </Page>
     </Document>
   );
