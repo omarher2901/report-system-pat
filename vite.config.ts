@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // Rutas relativas: Electron carga dist/index.html con file://
+  // Rutas relativas: funciona en Electron (file://) y en GitHub Pages (subcarpeta)
   base: "./",
   build: {
     chunkSizeWarningLimit: 2000,
